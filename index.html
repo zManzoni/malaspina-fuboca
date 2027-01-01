@@ -313,6 +313,43 @@ main{gap:16px}
 .phone-toast.show{animation:phoneToastIn .25s ease-out forwards}
 @keyframes phoneToastIn{to{opacity:1}}
 
+
+/* V30 — atalhos visuais das cinco melhorias, mantendo a lista e o seletor de compra */
+.center-stage{
+  display:flex!important;flex-direction:column;justify-content:center;gap:14px;
+  padding:18px!important;overflow:auto!important;
+}
+.improvements-title{font-size:12px;font-weight:950;letter-spacing:2px;color:#eaf5ff;text-align:center}
+.improvements-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%}
+.improvement-tile{
+  min-width:0;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:8px 5px;border:1px solid #9abbd266;border-radius:15px;
+  background:linear-gradient(145deg,#1c4b6c,#0c2b43);color:#fff;
+  box-shadow:0 7px 18px #00101f44,inset 0 1px #ffffff22;
+  cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.improvement-tile:hover,.improvement-tile:focus-visible{
+  transform:translateY(-3px);border-color:#f2c36b;box-shadow:0 9px 22px #00101f66,0 0 0 2px #f2c36b33;
+  outline:none;
+}
+.improvement-emoji{font-size:clamp(25px,3vw,42px);line-height:1}
+.improvement-name{font-size:clamp(8px,.9vw,11px);font-weight:950;letter-spacing:.04em;text-align:center;line-height:1.15}
+.improvement-tile-final{background:linear-gradient(145deg,#59431e,#26364a);border-color:#d9b45f88}
+.improvements-hint{font-size:11px;line-height:1.35;text-align:center;color:#c6d9e9}
+.improvement-target{outline:3px solid #f2c36b!important;outline-offset:3px;transition:outline .2s ease}
+@media(max-width:899px){
+  .center-stage{
+    display:flex!important;width:100%;min-height:0;height:auto;max-height:none;
+    padding:10px 8px!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;overflow:visible!important;
+  }
+  .improvements-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .improvement-tile{border-radius:11px;padding:5px 2px;gap:5px}
+  .improvement-emoji{font-size:clamp(20px,6vw,30px)}
+  .improvement-name{font-size:clamp(7px,2vw,9px)}
+  .improvements-hint{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -349,10 +386,30 @@ main{gap:16px}
       </div>
     <div class="boost-status" id="boost-status" aria-live="polite"></div>
   </section>
-  <section class="center-stage" aria-label="Área central reservada"></section>
+  <section class="center-stage" aria-label="Atalhos das melhorias">
+  <div class="improvements-title">MELHORIAS DISPONÍVEIS</div>
+  <div class="improvements-grid">
+    <button class="improvement-tile" type="button" data-target="snack-upgrade" title="Comer um salgado: aumenta o dinheiro recebido por clique em R$ 1,00 por unidade.">
+      <span class="improvement-emoji">🥐</span><span class="improvement-name">SALGADO</span>
+    </button>
+    <button class="improvement-tile" type="button" data-target="invoice-upgrade" title="Lançar nota fiscal: aumenta o dinheiro por segundo em R$ 0,50 por unidade.">
+      <span class="improvement-emoji">🧾</span><span class="improvement-name">NOTA FISCAL</span>
+    </button>
+    <button class="improvement-tile" type="button" data-target="back-upgrade" title="Estralar as costas: aumenta o dinheiro por segundo em R$ 1,25 por unidade.">
+      <span class="improvement-emoji">🧍‍♂️</span><span class="improvement-name">COSTAS</span>
+    </button>
+    <button class="improvement-tile" type="button" data-target="tea-upgrade" title="Tomar um chá: aumenta o dinheiro recebido por clique em R$ 5,00 por unidade.">
+      <span class="improvement-emoji">🍵</span><span class="improvement-name">CHÁ</span>
+    </button>
+    <button class="improvement-tile improvement-tile-final" type="button" data-target="final-upgrade" title="Forma final: compre o último upgrade para concluir a jornada e virar uma capivara.">
+      <span class="improvement-emoji">🦫</span><span class="improvement-name">FORMA FINAL</span>
+    </button>
+  </div>
+  <div class="improvements-hint">Passe o mouse para ver o efeito. Clique para localizar a melhoria na lista.</div>
+</section>
 <section class="upgrades-panel" aria-label="Área de upgrades" tabindex="0">
   <div class="upgrades-topbar">
-    <div class="upgrades-heading">UPGRADES</div>
+    <div class="upgrades-heading">MELHORIAS</div>
     <span class="buy-mode-label">COMPRAR</span>
     <button id="buy-mode" class="buy-mode" type="button" aria-label="Modo de compra: vezes um">×1</button>
   </div>
@@ -892,6 +949,20 @@ function clickMalaspina(event){
 
 setInterval(refreshBeerBoost, 250);
 
+
+
+// Atalhos visuais: levam à melhoria correspondente sem alterar a lógica de compra.
+document.querySelectorAll('.improvement-tile').forEach(tile => {
+  tile.addEventListener('click', () => {
+    const target = document.getElementById(tile.dataset.target);
+    if (!target) return;
+    target.scrollIntoView({behavior:'smooth', block:'center'});
+    target.classList.remove('improvement-target');
+    void target.offsetWidth;
+    target.classList.add('improvement-target');
+    setTimeout(() => target.classList.remove('improvement-target'), 1300);
+  });
+});
 
 const buyModeEl = document.getElementById('buy-mode');
 const BUY_MODES = ['1', '10', '100', 'all'];
