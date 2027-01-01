@@ -475,6 +475,27 @@ main{gap:16px}
   box-shadow:0 5px 14px #0003,inset 0 1px #fff9;
   color:#3b2810;font-size:34px;cursor:pointer;
 }
+
+.featured-upgrade-wrap{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.featured-upgrade-tooltip{
+  position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-4px);
+  z-index:500;width:min(290px,68vw);padding:12px 14px;border:1px solid #8eb8d5;
+  border-radius:11px;background:linear-gradient(145deg,#173b56,#0d263a);
+  box-shadow:0 10px 28px #0008;color:#eef8ff;font-size:12px;line-height:1.4;
+  display:flex;flex-direction:column;gap:5px;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .08s ease,transform .08s ease,visibility .08s;
+}
+.featured-upgrade-tooltip strong{font-size:13px;color:#fff}
+.featured-upgrade-tooltip span{color:#d2e5f2}
+.featured-upgrade-tooltip b{color:#9dffad;font-size:12px}
+.featured-upgrade-wrap:hover .featured-upgrade-tooltip,
+.featured-upgrade-wrap:focus-within .featured-upgrade-tooltip{
+  opacity:1;visibility:visible;transform:translateY(-50%) translateX(0);
+}
+@media(max-width:700px){
+  .featured-upgrade-tooltip{left:calc(100% + 8px);width:min(250px,62vw)}
+}
+
 .featured-upgrade-button.purchased{
   border-color:#65bd7b;background:linear-gradient(145deg,#d9ffe1,#69c982);
   box-shadow:0 0 0 3px #48b96a33,0 5px 14px #0003;
@@ -660,9 +681,16 @@ main{gap:16px}
   <section class="featured-upgrade-panel" aria-label="Upgrade em destaque">
     <div class="featured-upgrade-heading">UPGRADE</div>
     <div class="featured-upgrade-content" id="featured-upgrade-content" aria-live="polite" hidden>
-      <button id="snack-multiplier-upgrade" class="featured-upgrade-button" type="button"
-              aria-label="Upgrade de salgado: dobra o efeito de cada melhoria de salgado. Preço: R$ 500."
-              title="Dobra o efeito de cada melhoria de salgado. Preço: R$ 500.">🥟</button>
+      <div class="featured-upgrade-wrap">
+        <button id="snack-multiplier-upgrade" class="featured-upgrade-button" type="button"
+                aria-label="Upgrade de salgado: dobra o efeito de cada melhoria de salgado. Preço: R$ 500."
+                aria-describedby="snack-multiplier-tooltip">🥐</button>
+        <div id="snack-multiplier-tooltip" class="featured-upgrade-tooltip" role="tooltip">
+          <strong>🥐 Salgado turbinado</strong>
+          <span>Dobra o valor recebido por clique de cada melhoria “Comer um salgado”.</span>
+          <b>Preço: R$ 500</b>
+        </div>
+      </div>
     </div>
   </section>
   <section class="upgrades-panel" aria-label="Melhorias disponíveis" tabindex="0">
@@ -959,9 +987,7 @@ function updateMoney() {
   if(snackMultiplierUpgrade){
     snackMultiplierUpgrade.disabled = snackMultiplierPurchased || snackCount < 1 || balance < SNACK_MULTIPLIER_COST;
     snackMultiplierUpgrade.classList.toggle('purchased', snackMultiplierPurchased);
-    snackMultiplierUpgrade.title = snackMultiplierPurchased
-      ? 'Adquirido: cada melhoria de salgado vale R$ 2,00 por clique.'
-      : 'Dobra o efeito de cada melhoria de salgado. Preço: R$ 500.';
+    snackMultiplierUpgrade.title = '';
   }
   snackPriceEl.textContent = moneyFormatter.format(cost).replace(',00', '');
   snackUpgrade.disabled = balance < cost;
