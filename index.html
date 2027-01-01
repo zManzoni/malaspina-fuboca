@@ -459,6 +459,79 @@ main{gap:16px}
 }
 .test-rail button:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
 
+
+/* V34 — ajustes solicitados: painel UPGRADE, lista MELHORIAS e telefone */
+.featured-upgrade-panel{padding:11px 14px!important}
+.featured-upgrade-content[hidden]{display:none!important}
+.featured-upgrade-content{
+  min-height:0!important;height:calc(100% - 22px);margin-top:7px!important;
+  padding:5px!important;display:flex;align-items:center;justify-content:flex-start;
+  border:0!important;background:transparent!important;
+}
+.featured-upgrade-button{
+  width:58px;height:58px;display:grid;place-items:center;
+  border:1px solid #e5b75c;border-radius:12px;
+  background:linear-gradient(145deg,#fff0c2,#d99b37);
+  box-shadow:0 5px 14px #0003,inset 0 1px #fff9;
+  color:#3b2810;font-size:34px;cursor:pointer;
+}
+.featured-upgrade-button.purchased{
+  border-color:#65bd7b;background:linear-gradient(145deg,#d9ffe1,#69c982);
+  box-shadow:0 0 0 3px #48b96a33,0 5px 14px #0003;
+}
+.upgrades-panel{
+  display:block!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:14px!important;
+}
+.upgrades-topbar{display:flex;align-items:center;gap:8px}
+.upgrades-panel .upgrade-row{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%;margin:8px 0 0!important;
+}
+.upgrades-panel .upgrade-card{
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) auto auto!important;
+  width:100%;min-width:0;min-height:58px!important;margin:0!important;
+  padding:9px 10px!important;gap:9px!important;
+}
+.upgrade-name{
+  overflow:visible!important;text-overflow:clip!important;white-space:normal!important;
+  min-width:0;line-height:1.25;font-size:13px!important;
+}
+.upgrade-count{min-width:22px}
+.upgrade-price{font-size:12px!important}
+.upgrade-symbol{font-size:25px!important}
+.phone-boost-widget{
+  overflow:hidden!important;isolation:isolate;
+  clip-path:circle(50% at 50% 50%);
+  border-radius:50%!important;
+}
+.phone-boost-fill{
+  left:0!important;right:0!important;top:0!important;bottom:auto!important;
+  width:100%!important;height:100%;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%);
+  transform-origin:center;
+  background:conic-gradient(from 180deg,#16a34a,#4ade80 52%,#86efac);
+  -webkit-mask:radial-gradient(circle at center,transparent 0 0, #000 0);
+}
+.phone-toast{
+  position:fixed;z-index:9990;left:50%;top:40%;transform:translate(-50%,-50%);
+  width:max-content;max-width:min(88vw,460px);padding:16px 21px;
+  border:1px solid #8be3a2;border-radius:15px;background:rgba(9,28,43,.96);
+  color:#fff;text-align:center;font-weight:850;line-height:1.4;
+  box-shadow:0 12px 32px #0006;opacity:0;pointer-events:none;
+}
+.phone-toast.show{animation:phoneToastCenter 3.1s ease forwards}
+@keyframes phoneToastCenter{
+  0%{opacity:0;transform:translate(-50%,-43%) scale(.92)}
+  12%,78%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-57%) scale(.98)}
+}
+@media(min-width:900px){
+  .right-rail{grid-template-rows:minmax(112px,.42fr) minmax(0,1.58fr)!important}
+  .upgrades-panel .upgrade-card{min-height:58px!important}
+}
+
 </style>
 </head>
 <body>
@@ -483,7 +556,6 @@ main{gap:16px}
     </div>
     <div class="click-stage">
       <div class="phone-boost-widget" id="phone-boost-widget" aria-live="polite" aria-label="Bônus do telefone ativo">
-        <div class="phone-boost-message">Sua mulher ligou de última hora! Seu dinheiro por segundo acabou de ser dobrado.</div>
         <div class="phone-boost-fill" id="phone-boost-fill"></div>
         <span class="phone-boost-icon" aria-hidden="true">📞</span>
       </div>
@@ -505,17 +577,15 @@ main{gap:16px}
 <div class="right-rail" aria-label="Painéis de evolução">
   <section class="featured-upgrade-panel" aria-label="Upgrade em destaque">
     <div class="featured-upgrade-heading">UPGRADE</div>
-    <div class="featured-upgrade-content" id="featured-upgrade-content" aria-live="polite">
-      <span class="featured-upgrade-icon" id="featured-upgrade-icon">✨</span>
-      <div class="featured-upgrade-copy">
-        <strong id="featured-upgrade-name">SEU PRÓXIMO PASSO</strong>
-        <p id="featured-upgrade-description">Compre uma melhoria no painel abaixo para ver seu destaque aqui.</p>
-      </div>
+    <div class="featured-upgrade-content" id="featured-upgrade-content" aria-live="polite" hidden>
+      <button id="snack-multiplier-upgrade" class="featured-upgrade-button" type="button"
+              aria-label="Upgrade de salgado: dobra o efeito de cada melhoria de salgado. Preço: R$ 500."
+              title="Dobra o efeito de cada melhoria de salgado. Preço: R$ 500.">🥟</button>
     </div>
   </section>
   <section class="upgrades-panel" aria-label="Melhorias disponíveis" tabindex="0">
   <div class="upgrades-topbar">
-    <div class="upgrades-heading">UPGRADES</div>
+    <div class="upgrades-heading">MELHORIAS</div>
     <span class="buy-mode-label">COMPRAR</span>
     <button id="buy-mode" class="buy-mode" type="button" aria-label="Modo de compra: vezes um">×1</button>
   </div>
@@ -533,7 +603,7 @@ main{gap:16px}
   <div id="snack-info" class="upgrade-info" role="status" hidden>
     <button id="snack-info-close" class="upgrade-info-close" type="button" aria-label="Fechar">×</button>
     <strong>🥐 Comer um salgado</strong>
-    <p>Enrolar enquanto come o salgado te enche de poder. Aumenta a força do seu clique em <b>R$ 2,00</b> por toque a cada unidade.</p>
+    <p>Enrolar enquanto come o salgado te enche de poder. Aumenta a força do seu clique em <b>R$ 1,00</b> por toque a cada unidade. O upgrade 🥟 dobra esse efeito.</p>
   </div>
   <div class="upgrade-row">
     <button id="invoice-upgrade" class="upgrade-card locked" type="button" disabled
@@ -665,7 +735,7 @@ main{gap:16px}
 </div>
 
 <button id="phone-event" class="phone-event" type="button" aria-label="Atender chamada especial">📞</button>
-<div id="phone-toast" class="phone-toast" role="status" aria-live="polite"></div>
+<div id="phone-toast" class="phone-toast" role="status" aria-live="polite">Sua mulher ligou de última hora! Seu dinheiro por segundo acabou de ser dobrado.</div>
 
 <script>
 
@@ -675,6 +745,8 @@ let resetTimer = null;
 const SUPER_DPS = 10;
 let balance = Number.POSITIVE_INFINITY; // V27: dinheiro infinito para testes
 let snackCount = 0;
+let snackMultiplierPurchased = false;
+const SNACK_MULTIPLIER_COST = 500;
 let invoiceCount = 0;
 let backCount = 0;
 let teaCount = 0;
@@ -696,6 +768,8 @@ const dpsEl = document.getElementById('dps');
 const recentEarnings = [];
 const moneyPanel = document.querySelector('.money-panel');
 const snackUpgrade = document.getElementById('snack-upgrade');
+const snackMultiplierUpgrade = document.getElementById('snack-multiplier-upgrade');
+const featuredUpgradeContent = document.getElementById('featured-upgrade-content');
 const snackCountEl = document.getElementById('snack-count');
 const snackNameEl = document.getElementById('snack-name');
 const snackPriceEl = document.getElementById('snack-price');
@@ -800,6 +874,13 @@ function updateDps(now = performance.now()) {
 function updateMoney() {
   moneyEl.textContent = Number.isFinite(balance) ? moneyFormatter.format(balance) : '∞';
   const cost = getSnackCost();
+  if(snackMultiplierUpgrade){
+    snackMultiplierUpgrade.disabled = snackMultiplierPurchased || snackCount < 1 || balance < SNACK_MULTIPLIER_COST;
+    snackMultiplierUpgrade.classList.toggle('purchased', snackMultiplierPurchased);
+    snackMultiplierUpgrade.title = snackMultiplierPurchased
+      ? 'Adquirido: cada melhoria de salgado vale R$ 2,00 por clique.'
+      : 'Dobra o efeito de cada melhoria de salgado. Preço: R$ 500.';
+  }
   snackPriceEl.textContent = moneyFormatter.format(cost).replace(',00', '');
   snackUpgrade.disabled = balance < cost;
   snackUpgrade.classList.toggle('available', balance >= cost);
@@ -826,7 +907,7 @@ function updateMoney() {
 
 function refreshUpgradeTooltips() {
   const entries = [
-    [snackUpgrade, '🥐', 'Comer um salgado: +R$ 2,00 por clique por unidade.', getSnackCost()],
+    [snackUpgrade, '🥐', 'Comer um salgado: +R$ ' + (snackMultiplierPurchased ? '2,00' : '1,00') + ' por clique por unidade.', getSnackCost()],
     [invoiceUpgrade, '🧾', 'Lançar nota fiscal: +R$ 0,50 por segundo por unidade.', getInvoiceCost()],
     [backUpgrade, '🧍‍♂️', 'Estralar as costas: +R$ 1,25 por segundo por unidade.', getBackCost()],
     [teaUpgrade, '🍵', 'Tomar um chá: +R$ 5,00 por clique por unidade.', getTeaCost()],
@@ -1040,7 +1121,8 @@ function updatePhoneBoost(now = performance.now()){
   if(widget) widget.classList.toggle('active',active);
   if(fill){
     const percent=active ? (remaining/PHONE_BOOST_MS)*100 : 0;
-    fill.style.height=percent.toFixed(2)+'%';
+    fill.style.background = `conic-gradient(#16a34a 0 ${percent}%, transparent ${percent}% 100%)`;
+    fill.style.height='100%';
   }
   updatePhoneTestAvailability();
 }
@@ -1049,6 +1131,12 @@ function acceptPhoneEvent(){
   // Para o toque imediatamente: depois de atender, o telefone vibra sem emitir som.
   hidePhoneEvent();
   phoneBoostUntil=performance.now()+PHONE_BOOST_MS;
+  if(phoneToast){
+    phoneToast.classList.remove('show');
+    void phoneToast.offsetWidth;
+    phoneToast.textContent='Sua mulher ligou de última hora! Seu dinheiro por segundo acabou de ser dobrado.';
+    phoneToast.classList.add('show');
+  }
   updatePhoneBoost();
 }
 if(phoneEventButton) phoneEventButton.addEventListener('click',()=>{
@@ -1088,7 +1176,7 @@ function clickMalaspina(event){
   }
   const onFire = clicks.length >= SUPER_DPS;
   const multiplier = (beerBoostActive ? 2 : 1) * (onFire ? 1.5 : 1);
-  const earned=(1+snackCount*2+teaCount*TEA_CLICK_BONUS)*multiplier;
+  const earned=(1+snackCount*(snackMultiplierPurchased?2:1)+teaCount*TEA_CLICK_BONUS)*multiplier;
   refreshBeerBoost();
   balance += earned;
   recentEarnings.push({time: now, amount: earned});
@@ -1164,7 +1252,6 @@ function addUnlockedUpgradeRow(key, icon, name) {
     back: 'Cada estralada acrescenta R$ 1,25 por segundo.',
     tea: 'Cada chá acrescenta R$ 5,00 a cada clique.'
   };
-  updateFeaturedUpgrade(icon, name, descriptions[key] || 'Melhoria desbloqueada.');
   const stage = document.querySelector('.center-stage');
   if (!stage || stage.querySelector('[data-upgrade-row="' + key + '"]')) return;
   const row = document.createElement('div');
@@ -1189,6 +1276,26 @@ function purchaseMany(costGetter, buyOne) {
   return bought;
 }
 
+
+function buySnackMultiplierUpgrade(){
+  if(snackMultiplierPurchased || snackCount < 1 || balance < SNACK_MULTIPLIER_COST) return;
+  if(Number.isFinite(balance)) balance -= SNACK_MULTIPLIER_COST;
+  snackMultiplierPurchased = true;
+  if(snackMultiplierUpgrade){
+    snackMultiplierUpgrade.classList.add('purchased');
+    snackMultiplierUpgrade.disabled = true;
+    snackMultiplierUpgrade.title = 'Adquirido: cada melhoria de salgado agora vale R$ 2,00 por clique.';
+    snackMultiplierUpgrade.setAttribute('aria-label','Upgrade de salgado adquirido. Cada melhoria vale R$ 2,00 por clique.');
+  }
+  updateMoney();
+}
+if(snackMultiplierUpgrade){
+  snackMultiplierUpgrade.addEventListener('click',()=>{
+    getAudioContext(); if(musicEnabled) startMusic(); playPurchaseSound();
+    buySnackMultiplierUpgrade();
+  });
+}
+
 function buySnackUpgrade() {
   getAudioContext(); if(musicEnabled)startMusic();
   purchaseMany(n => Math.ceil(SNACK_BASE_COST * Math.pow(SNACK_COST_GROWTH, snackCount + n)), () => {
@@ -1197,6 +1304,7 @@ function buySnackUpgrade() {
     playPurchaseSound();
     if (Number.isFinite(balance)) balance -= cost;
     snackCount++;
+    if (featuredUpgradeContent) featuredUpgradeContent.hidden = false;
     snackUpgrade.querySelector('.upgrade-symbol').textContent = '🥐';
     snackUpgrade.classList.remove('locked','available');
     snackUpgrade.classList.add('unlocked','purchased');
