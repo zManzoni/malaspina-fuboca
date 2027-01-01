@@ -641,6 +641,51 @@ main{gap:16px}
 .upgrade-info{box-shadow:0 8px 26px rgba(0,0,0,.22)!important;}
 .upgrade-info-close{display:none!important;}
 @media(max-width:899px){.upgrades-panel .upgrade-info-button:not([hidden]){display:flex!important;}}
+
+
+/* V38 — centraliza a área clicável e impede o corte das bordas do painel esquerdo. */
+@media (min-width:900px){
+  main{
+    min-height:0!important;
+    height:auto!important;
+    align-items:stretch!important;
+  }
+  .click-column{
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    overflow:visible!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+  }
+  .click-stage{
+    flex:1 1 0!important;
+    min-height:0!important;
+    height:auto!important;
+    width:100%!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:12px 0!important;
+    overflow:visible!important;
+  }
+  .click-stage #tap{
+    position:relative!important;
+    flex:0 0 auto!important;
+    align-self:center!important;
+    justify-self:center!important;
+    margin:0 auto!important;
+  }
+  .click-stage .portrait-wrap{
+    flex:0 0 auto!important;
+    width:clamp(190px,17vw,245px)!important;
+    height:clamp(190px,17vw,245px)!important;
+  }
+  .click-column .beer-column{border-radius:inherit!important;pointer-events:none!important}
+}
+.featured-upgrade-content[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -986,6 +1031,7 @@ function updateDps(now = performance.now()) {
 function updateMoney() {
   moneyEl.textContent = Number.isFinite(balance) ? moneyFormatter.format(balance) : '∞';
   const cost = getSnackCost();
+  if(featuredUpgradeContent) featuredUpgradeContent.hidden = snackMultiplierPurchased || snackCount < 1;
   if(snackMultiplierUpgrade){
     snackMultiplierUpgrade.disabled = snackMultiplierPurchased || snackCount < 1 || balance < SNACK_MULTIPLIER_COST;
     snackMultiplierUpgrade.classList.toggle('purchased', snackMultiplierPurchased);
@@ -1391,6 +1437,8 @@ function buySnackMultiplierUpgrade(){
   if(snackMultiplierPurchased || snackCount < 1 || balance < SNACK_MULTIPLIER_COST) return;
   if(Number.isFinite(balance)) balance -= SNACK_MULTIPLIER_COST;
   snackMultiplierPurchased = true;
+  // O upgrade em destaque desaparece imediatamente após a compra.
+  if(featuredUpgradeContent) featuredUpgradeContent.hidden = true;
   if(snackMultiplierUpgrade){
     snackMultiplierUpgrade.classList.add('purchased');
     snackMultiplierUpgrade.disabled = true;
