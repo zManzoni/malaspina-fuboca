@@ -314,40 +314,42 @@ main{gap:16px}
 @keyframes phoneToastIn{to{opacity:1}}
 
 
-/* V30 — atalhos visuais das cinco melhorias, mantendo a lista e o seletor de compra */
-.center-stage{
-  display:flex!important;flex-direction:column;justify-content:center;gap:14px;
-  padding:18px!important;overflow:auto!important;
+/* V32 — bônus do telefone: indicador compacto, vibrando e com carga verde descendente */
+.phone-boost-widget{
+  position:absolute;z-index:12;left:50%;top:-2px;transform:translateX(-50%);
+  width:clamp(86px,10vw,112px);height:clamp(86px,10vw,112px);
+  display:none;align-items:center;justify-items:center;overflow:visible;
+  border:4px solid #fff;border-radius:50%;
+  background:linear-gradient(145deg,#e8f8ee,#b8e8c8);
+  box-shadow:0 0 0 5px #22c55e24,0 8px 22px #0003;
+  pointer-events:none;
 }
-.improvements-title{font-size:12px;font-weight:950;letter-spacing:2px;color:#eaf5ff;text-align:center}
-.improvements-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%}
-.improvement-tile{
-  min-width:0;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  padding:8px 5px;border:1px solid #9abbd266;border-radius:15px;
-  background:linear-gradient(145deg,#1c4b6c,#0c2b43);color:#fff;
-  box-shadow:0 7px 18px #00101f44,inset 0 1px #ffffff22;
-  cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+.phone-boost-widget.active{
+  display:grid;
+  animation:phoneVibrate .16s linear infinite;
 }
-.improvement-tile:hover,.improvement-tile:focus-visible{
-  transform:translateY(-3px);border-color:#f2c36b;box-shadow:0 9px 22px #00101f66,0 0 0 2px #f2c36b33;
-  outline:none;
+.phone-boost-fill{
+  position:absolute;z-index:0;left:0;right:0;bottom:0;height:100%;
+  border-radius:0 0 50% 50%;
+  background:linear-gradient(90deg,#16a34a,#4ade80 52%,#86efac);
+  transition:height .09s linear;
 }
-.improvement-emoji{font-size:clamp(25px,3vw,42px);line-height:1}
-.improvement-name{font-size:clamp(8px,.9vw,11px);font-weight:950;letter-spacing:.04em;text-align:center;line-height:1.15}
-.improvement-tile-final{background:linear-gradient(145deg,#59431e,#26364a);border-color:#d9b45f88}
-.improvements-hint{font-size:11px;line-height:1.35;text-align:center;color:#c6d9e9}
-.improvement-target{outline:3px solid #f2c36b!important;outline-offset:3px;transition:outline .2s ease}
-@media(max-width:899px){
-  .center-stage{
-    display:flex!important;width:100%;min-height:0;height:auto;max-height:none;
-    padding:10px 8px!important;border:0!important;border-radius:0!important;
-    background:transparent!important;box-shadow:none!important;overflow:visible!important;
-  }
-  .improvements-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-  .improvement-tile{border-radius:11px;padding:5px 2px;gap:5px}
-  .improvement-emoji{font-size:clamp(20px,6vw,30px)}
-  .improvement-name{font-size:clamp(7px,2vw,9px)}
-  .improvements-hint{font-size:9px}
+.phone-boost-icon{
+  position:relative;z-index:2;font-size:clamp(34px,4vw,46px);
+  line-height:1;text-shadow:0 2px 5px #064e3b66;
+  filter:drop-shadow(0 2px 2px #064e3b55);
+}
+.phone-boost-message{
+  position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);
+  width:max-content;max-width:min(84vw,360px);padding:8px 12px;
+  border:1px solid #8be3a2;border-radius:11px;
+  background:rgba(9,28,43,.94);color:#fff;text-align:center;
+  font-size:clamp(10px,1.25vw,12px);font-weight:800;line-height:1.35;
+  box-shadow:0 7px 20px #0003;
+}
+@media(max-width:900px){
+  .phone-boost-widget{top:-3px;width:88px;height:88px}
+  .phone-boost-message{font-size:10px;max-width:82vw}
 }
 
 </style>
@@ -373,6 +375,12 @@ main{gap:16px}
       <div class="dps-panel" aria-live="polite"><span class="dps-label">DINHEIRO POR SEGUNDO</span><strong id="dps">R$ 0,00/s</strong></div>
     </div>
     <div class="click-stage">
+      <div class="phone-boost-widget" id="phone-boost-widget" aria-live="polite" aria-label="Bônus do telefone ativo">
+        <div class="phone-boost-message">Sua mulher ligou de última hora! Seu dinheiro por segundo acabou de ser dobrado.</div>
+        <div class="phone-boost-fill" id="phone-boost-fill"></div>
+        <span class="phone-boost-icon" aria-hidden="true">📞</span>
+      </div>
+      
       <button id="tap" type="button" aria-label="Clicar no Malaspina">
   <span class="portrait-wrap">
     <span class="fire-layer" aria-hidden="true"><i class="fire-aura"></i><i class="flame"></i></span>
@@ -386,30 +394,10 @@ main{gap:16px}
       </div>
     <div class="boost-status" id="boost-status" aria-live="polite"></div>
   </section>
-  <section class="center-stage" aria-label="Atalhos das melhorias">
-  <div class="improvements-title">MELHORIAS DISPONÍVEIS</div>
-  <div class="improvements-grid">
-    <button class="improvement-tile" type="button" data-target="snack-upgrade" title="Comer um salgado: aumenta o dinheiro recebido por clique em R$ 1,00 por unidade.">
-      <span class="improvement-emoji">🥐</span><span class="improvement-name">SALGADO</span>
-    </button>
-    <button class="improvement-tile" type="button" data-target="invoice-upgrade" title="Lançar nota fiscal: aumenta o dinheiro por segundo em R$ 0,50 por unidade.">
-      <span class="improvement-emoji">🧾</span><span class="improvement-name">NOTA FISCAL</span>
-    </button>
-    <button class="improvement-tile" type="button" data-target="back-upgrade" title="Estralar as costas: aumenta o dinheiro por segundo em R$ 1,25 por unidade.">
-      <span class="improvement-emoji">🧍‍♂️</span><span class="improvement-name">COSTAS</span>
-    </button>
-    <button class="improvement-tile" type="button" data-target="tea-upgrade" title="Tomar um chá: aumenta o dinheiro recebido por clique em R$ 5,00 por unidade.">
-      <span class="improvement-emoji">🍵</span><span class="improvement-name">CHÁ</span>
-    </button>
-    <button class="improvement-tile improvement-tile-final" type="button" data-target="final-upgrade" title="Forma final: compre o último upgrade para concluir a jornada e virar uma capivara.">
-      <span class="improvement-emoji">🦫</span><span class="improvement-name">FORMA FINAL</span>
-    </button>
-  </div>
-  <div class="improvements-hint">Passe o mouse para ver o efeito. Clique para localizar a melhoria na lista.</div>
-</section>
+  <section class="center-stage" aria-label="Área central reservada"></section>
 <section class="upgrades-panel" aria-label="Área de upgrades" tabindex="0">
   <div class="upgrades-topbar">
-    <div class="upgrades-heading">MELHORIAS</div>
+    <div class="upgrades-heading">UPGRADES</div>
     <span class="buy-mode-label">COMPRAR</span>
     <button id="buy-mode" class="buy-mode" type="button" aria-label="Modo de compra: vezes um">×1</button>
   </div>
@@ -559,6 +547,7 @@ main{gap:16px}
 
 <button id="phone-event" class="phone-event" type="button" aria-label="Atender chamada especial">📞</button>
 <div id="phone-toast" class="phone-toast" role="status" aria-live="polite"></div>
+
 <script>
 
 const tap = document.getElementById('tap');
@@ -685,7 +674,8 @@ function updateDps(now = performance.now()) {
   }
   const clickDps = recentEarnings.reduce((sum, item) => sum + item.amount, 0);
   const passiveDps = invoiceCount * INVOICE_DPS_PER_UNIT + backCount * BACK_DPS_PER_UNIT;
-  dpsEl.textContent = moneyFormatter.format(clickDps + passiveDps) + '/s';
+  const phoneMultiplier = now < phoneBoostUntil ? 2 : 1;
+  dpsEl.textContent = moneyFormatter.format(clickDps + passiveDps * phoneMultiplier) + '/s';
 }
 
 function updateMoney() {
@@ -865,7 +855,7 @@ function hidePhoneEvent(){
   stopPhoneRing();
 }
 function showPhoneEvent(){
-  if(!phoneEventButton || phoneEventActive) return false;
+  if(phoneEventActive) return false;
   phoneEventActive=true;
   phoneEventButton.classList.remove('active');
   void phoneEventButton.offsetWidth;
@@ -876,17 +866,23 @@ function showPhoneEvent(){
   phoneEventTimeout=setTimeout(hidePhoneEvent,PHONE_EVENT_LIFETIME);
   return true;
 }
+function updatePhoneBoost(now = performance.now()){
+  const widget=document.getElementById('phone-boost-widget');
+  const fill=document.getElementById('phone-boost-fill');
+  const remaining=Math.max(0,phoneBoostUntil-now);
+  const active=remaining>0;
+  if(widget) widget.classList.toggle('active',active);
+  if(fill){
+    const percent=active ? (remaining/PHONE_BOOST_MS)*100 : 0;
+    fill.style.height=percent.toFixed(2)+'%';
+  }
+}
 function acceptPhoneEvent(){
   if(!phoneEventActive) return;
+  // Para o toque imediatamente: depois de atender, o telefone vibra sem emitir som.
   hidePhoneEvent();
   phoneBoostUntil=performance.now()+PHONE_BOOST_MS;
-  if(phoneToast){
-    phoneToast.innerHTML='Sua mulher pediu umas coisas! Corre que dá tempo!<br>💰 Seu DINHEIRO POR SEGUNDO está em dobro por 15 segundos!';
-    phoneToast.classList.remove('show');
-    void phoneToast.offsetWidth;
-    phoneToast.classList.add('show');
-    setTimeout(()=>phoneToast.classList.remove('show'),3000);
-  }
+  updatePhoneBoost();
 }
 if(phoneEventButton) phoneEventButton.addEventListener('click',()=>{
   getAudioContext(); playClickSound(); acceptPhoneEvent();
@@ -949,20 +945,6 @@ function clickMalaspina(event){
 
 setInterval(refreshBeerBoost, 250);
 
-
-
-// Atalhos visuais: levam à melhoria correspondente sem alterar a lógica de compra.
-document.querySelectorAll('.improvement-tile').forEach(tile => {
-  tile.addEventListener('click', () => {
-    const target = document.getElementById(tile.dataset.target);
-    if (!target) return;
-    target.scrollIntoView({behavior:'smooth', block:'center'});
-    target.classList.remove('improvement-target');
-    void target.offsetWidth;
-    target.classList.add('improvement-target');
-    setTimeout(() => target.classList.remove('improvement-target'), 1300);
-  });
-});
 
 const buyModeEl = document.getElementById('buy-mode');
 const BUY_MODES = ['1', '10', '100', 'all'];
@@ -1241,6 +1223,7 @@ setInterval(() => {
     updateMoney();
   }
   refreshBeerBoost();
+  updatePhoneBoost(now);
   updateDps(now);
 }, 100);
 
