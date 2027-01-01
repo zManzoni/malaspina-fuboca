@@ -352,6 +352,113 @@ main{gap:16px}
   .phone-boost-message{font-size:10px;max-width:82vw}
 }
 
+
+/* V33 — painéis separados, melhorias compactas e telefone surpresa */
+@media (min-width:900px){
+  main{
+    display:grid!important;
+    grid-template-columns:minmax(265px,315px) minmax(330px,1fr) minmax(270px,340px)!important;
+    align-items:stretch!important;
+    gap:clamp(12px,1.5vw,22px)!important;
+  }
+  .right-rail{
+    min-width:0;min-height:0;height:100%;
+    display:grid;grid-template-rows:minmax(142px,.62fr) minmax(0,1.38fr);
+    gap:14px;
+  }
+  .featured-upgrade-panel{
+    min-height:0;padding:16px 17px;border-radius:20px;
+    border:1px solid #b8d7ec66;background:#0c263bdc;
+    box-shadow:0 12px 36px #0006;backdrop-filter:blur(12px);
+    color:#f2f7fb;overflow:hidden;
+  }
+  .featured-upgrade-heading,.upgrades-heading{
+    color:#eaf5ff!important;font-size:12px;font-weight:950;letter-spacing:2.2px;
+  }
+  .featured-upgrade-content{
+    display:flex;align-items:center;gap:14px;min-height:82px;margin-top:12px;
+    padding:12px;border:1px solid #9abbd244;border-radius:14px;
+    background:linear-gradient(120deg,#173d5b,#102b43);
+  }
+  .featured-upgrade-icon{font-size:clamp(32px,3vw,46px);line-height:1;flex:0 0 auto}
+  .featured-upgrade-copy{min-width:0}
+  .featured-upgrade-copy strong{display:block;font-size:12px;letter-spacing:.5px;color:#fff;overflow-wrap:anywhere}
+  .featured-upgrade-copy p{margin:6px 0 0;font-size:11px;line-height:1.4;color:#c4d9e9}
+  .upgrades-panel{
+    height:100%!important;max-height:none!important;min-height:0!important;
+    padding:15px!important;overflow-y:auto!important;overflow-x:visible!important;
+  }
+  .upgrades-topbar{margin-bottom:10px}
+  .upgrades-topbar .buy-mode-label{font-size:9px}
+  .upgrades-panel .upgrade-row{display:contents!important}
+  .upgrades-panel{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:min-content;align-content:start;gap:9px;
+  }
+  .upgrades-panel .upgrades-topbar{grid-column:1/-1}
+  .upgrade-card{
+    position:relative;width:100%!important;min-width:0!important;min-height:42px!important;
+    height:42px;margin:0!important;padding:7px!important;
+    display:flex!important;align-items:center;justify-content:center;
+    border-radius:13px!important;
+  }
+  .upgrade-symbol{font-size:25px!important;filter:none!important;opacity:1!important}
+  .upgrade-name,.upgrade-count,.upgrade-price{display:none!important}
+  .upgrade-info-button{display:none!important}
+  .upgrade-card::after{
+    content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);
+    transform:translate(-50%,5px);width:max-content;max-width:min(250px,70vw);
+    padding:9px 11px;border-radius:9px;background:#082238;color:#f5fbff;
+    border:1px solid #8db8d5;box-shadow:0 8px 22px #0008;font-size:11px;
+    line-height:1.4;font-weight:700;white-space:normal;text-align:left;
+    opacity:0;visibility:hidden;pointer-events:none;z-index:400;transition:.14s ease;
+  }
+  .upgrade-card:hover::after,.upgrade-card:focus-visible::after{
+    opacity:1;visibility:visible;transform:translate(-50%,0);
+  }
+  .placeholder-row{display:contents!important}
+  .upgrades-empty{display:none}
+  .center-stage{min-height:0!important}
+}
+@media (max-width:899px){
+  main{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;overflow-y:auto!important}
+  .right-rail{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(210px,34vh);gap:10px;width:100%;min-height:0}
+  .featured-upgrade-panel{
+    min-height:104px;padding:12px 14px;border-radius:16px;
+    border:1px solid #b8d7ec66;background:#0c263bdc;color:#f2f7fb;
+    box-shadow:0 8px 24px #0005;backdrop-filter:blur(10px);
+  }
+  .featured-upgrade-heading{font-size:10px;font-weight:950;letter-spacing:2px;color:#eaf5ff}
+  .featured-upgrade-content{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .featured-upgrade-icon{font-size:30px}
+  .featured-upgrade-copy strong{font-size:11px;color:#fff}
+  .featured-upgrade-copy p{margin:3px 0 0;font-size:10px;line-height:1.35;color:#c4d9e9}
+  .upgrades-panel{height:100%!important;max-height:none!important;min-height:0!important;padding:12px!important;overflow-y:auto!important}
+  .upgrades-panel .upgrade-row{display:inline-flex!important;vertical-align:top;width:calc(50% - 5px);margin:4px 2px!important}
+  .upgrade-card{min-height:42px!important;height:42px!important;margin:0!important;padding:6px!important;display:flex!important;align-items:center;justify-content:center}
+  .upgrade-symbol{font-size:25px!important;filter:none!important;opacity:1!important}
+  .upgrade-name,.upgrade-count,.upgrade-price,.upgrade-info-button{display:none!important}
+  .upgrade-card::after{
+    content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 7px);
+    transform:translate(-50%,5px);width:max-content;max-width:75vw;
+    padding:8px 10px;border-radius:9px;background:#082238;color:#f5fbff;
+    border:1px solid #8db8d5;font-size:10px;line-height:1.35;font-weight:700;
+    opacity:0;visibility:hidden;pointer-events:none;z-index:400;transition:.14s ease;
+  }
+  .upgrade-card:hover::after,.upgrade-card:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .placeholder-row{display:inline-flex!important}
+  .upgrades-empty{display:none}
+}
+.phone-event{
+  left:0;top:0;transform:none;
+  touch-action:manipulation;
+}
+@keyframes phonePop{
+  from{opacity:0;transform:scale(.35)}
+  to{opacity:1;transform:scale(1)}
+}
+.test-rail button:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
+
 </style>
 </head>
 <body>
@@ -395,7 +502,18 @@ main{gap:16px}
     <div class="boost-status" id="boost-status" aria-live="polite"></div>
   </section>
   <section class="center-stage" aria-label="Área central reservada"></section>
-<section class="upgrades-panel" aria-label="Área de upgrades" tabindex="0">
+<div class="right-rail" aria-label="Painéis de evolução">
+  <section class="featured-upgrade-panel" aria-label="Upgrade em destaque">
+    <div class="featured-upgrade-heading">UPGRADE</div>
+    <div class="featured-upgrade-content" id="featured-upgrade-content" aria-live="polite">
+      <span class="featured-upgrade-icon" id="featured-upgrade-icon">✨</span>
+      <div class="featured-upgrade-copy">
+        <strong id="featured-upgrade-name">SEU PRÓXIMO PASSO</strong>
+        <p id="featured-upgrade-description">Compre uma melhoria no painel abaixo para ver seu destaque aqui.</p>
+      </div>
+    </div>
+  </section>
+  <section class="upgrades-panel" aria-label="Melhorias disponíveis" tabindex="0">
   <div class="upgrades-topbar">
     <div class="upgrades-heading">UPGRADES</div>
     <span class="buy-mode-label">COMPRAR</span>
@@ -415,7 +533,7 @@ main{gap:16px}
   <div id="snack-info" class="upgrade-info" role="status" hidden>
     <button id="snack-info-close" class="upgrade-info-close" type="button" aria-label="Fechar">×</button>
     <strong>🥐 Comer um salgado</strong>
-    <p>Enrolar enquanto come o salgado te enche de poder. Aumenta a força do seu clique em <b>R$ 1,00</b> por toque.</p>
+    <p>Enrolar enquanto come o salgado te enche de poder. Aumenta a força do seu clique em <b>R$ 2,00</b> por toque a cada unidade.</p>
   </div>
   <div class="upgrade-row">
     <button id="invoice-upgrade" class="upgrade-card locked" type="button" disabled
@@ -531,6 +649,7 @@ main{gap:16px}
   </div>
   <div class="upgrades-empty"></div>
 </section>
+</div>
 </main>
 
 
@@ -702,6 +821,31 @@ function updateMoney() {
 
   finalUpgrade.disabled = finalPurchased || balance < FINAL_COST;
   finalUpgrade.classList.toggle('available', !finalPurchased && balance >= FINAL_COST);
+  refreshUpgradeTooltips();
+}
+
+function refreshUpgradeTooltips() {
+  const entries = [
+    [snackUpgrade, '🥐', 'Comer um salgado: +R$ 2,00 por clique por unidade.', getSnackCost()],
+    [invoiceUpgrade, '🧾', 'Lançar nota fiscal: +R$ 0,50 por segundo por unidade.', getInvoiceCost()],
+    [backUpgrade, '🧍‍♂️', 'Estralar as costas: +R$ 1,25 por segundo por unidade.', getBackCost()],
+    [teaUpgrade, '🍵', 'Tomar um chá: +R$ 5,00 por clique por unidade.', getTeaCost()],
+    [finalUpgrade, '🦫', 'Upgrade final: concluir o jogo.', FINAL_COST]
+  ];
+  entries.forEach(([button, icon, effect, price]) => {
+    if (!button) return;
+    const priceText = moneyFormatter.format(price).replace(',00', '');
+    const tooltip = effect + ' Preço atual: ' + priceText + '.';
+    button.title = tooltip;
+    button.dataset.tooltip = tooltip;
+    button.setAttribute('aria-label', icon + '. ' + tooltip);
+  });
+  document.querySelectorAll('.placeholder-upgrade').forEach((button, index) => {
+    const price = button.querySelector('.upgrade-price')?.textContent || '';
+    const tooltip = 'Melhoria ainda não disponível. Preço de referência: ' + price + '.';
+    button.title = tooltip;
+    button.dataset.tooltip = tooltip;
+  });
 }
 
 function showFloatingMoney(x, y, amount) {
@@ -847,19 +991,41 @@ function stopPhoneRing(){
   clearInterval(phoneRingTimer);
   phoneRingTimer=null;
 }
+function updatePhoneTestAvailability(){
+  const testButton=document.getElementById('test-phone');
+  if(testButton) testButton.disabled=phoneEventActive || performance.now()<phoneBoostUntil;
+}
+function placePhoneEventRandomly(){
+  if(!phoneEventButton) return;
+  const rect=phoneEventButton.getBoundingClientRect();
+  const width=rect.width || 88;
+  const height=rect.height || 88;
+  const safeX=Math.max(18,Math.min(42,window.innerWidth*.035));
+  const safeTop=Math.max(48,Math.min(86,window.innerHeight*.075));
+  const safeBottom=Math.max(22,Math.min(48,window.innerHeight*.04));
+  const maxX=Math.max(safeX,window.innerWidth-width-safeX);
+  const maxY=Math.max(safeTop,window.innerHeight-height-safeBottom);
+  const x=safeX+Math.random()*Math.max(0,maxX-safeX);
+  const y=safeTop+Math.random()*Math.max(0,maxY-safeTop);
+  phoneEventButton.style.left=Math.round(x)+'px';
+  phoneEventButton.style.top=Math.round(y)+'px';
+}
 function hidePhoneEvent(){
   phoneEventActive=false;
   if(phoneEventButton) phoneEventButton.classList.remove('active');
   clearTimeout(phoneEventTimeout);
   phoneEventTimeout=null;
   stopPhoneRing();
+  updatePhoneTestAvailability();
 }
 function showPhoneEvent(){
-  if(phoneEventActive) return false;
+  if(phoneEventActive || performance.now()<phoneBoostUntil || !phoneEventButton) return false;
   phoneEventActive=true;
+  placePhoneEventRandomly();
   phoneEventButton.classList.remove('active');
   void phoneEventButton.offsetWidth;
   phoneEventButton.classList.add('active');
+  updatePhoneTestAvailability();
   playPhoneRing();
   stopPhoneRing();
   phoneRingTimer=setInterval(playPhoneRing,650);
@@ -876,6 +1042,7 @@ function updatePhoneBoost(now = performance.now()){
     const percent=active ? (remaining/PHONE_BOOST_MS)*100 : 0;
     fill.style.height=percent.toFixed(2)+'%';
   }
+  updatePhoneTestAvailability();
 }
 function acceptPhoneEvent(){
   if(!phoneEventActive) return;
@@ -888,8 +1055,11 @@ if(phoneEventButton) phoneEventButton.addEventListener('click',()=>{
   getAudioContext(); playClickSound(); acceptPhoneEvent();
 });
 setInterval(()=>{
-  if(!phoneEventActive && Math.random()<0.5) showPhoneEvent();
+  if(!phoneEventActive && performance.now()>=phoneBoostUntil && Math.random()<0.5) showPhoneEvent();
 },300000);
+window.addEventListener('resize',()=>{
+  if(phoneEventActive) placePhoneEventRandomly();
+});
 
 const testBeerButton=document.getElementById('test-beer-90');
 const testPhoneButton=document.getElementById('test-phone');
@@ -917,8 +1087,8 @@ function clickMalaspina(event){
     if(beerCharge>=BEER_CHARGE_MAX) activateBeerBoost(now);
   }
   const onFire = clicks.length >= SUPER_DPS;
-  const multiplier = beerBoostActive ? 2 : (onFire ? 1.5 : 1);
-  const earned=(1+snackCount+teaCount*TEA_CLICK_BONUS)*multiplier;
+  const multiplier = (beerBoostActive ? 2 : 1) * (onFire ? 1.5 : 1);
+  const earned=(1+snackCount*2+teaCount*TEA_CLICK_BONUS)*multiplier;
   refreshBeerBoost();
   balance += earned;
   recentEarnings.push({time: now, amount: earned});
@@ -979,7 +1149,22 @@ function selectedBuyAmount(costGetter) {
   }
   return count;
 }
+function updateFeaturedUpgrade(icon, name, description) {
+  const iconEl = document.getElementById('featured-upgrade-icon');
+  const nameEl = document.getElementById('featured-upgrade-name');
+  const descriptionEl = document.getElementById('featured-upgrade-description');
+  if (iconEl) iconEl.textContent = icon;
+  if (nameEl) nameEl.textContent = name;
+  if (descriptionEl) descriptionEl.textContent = description;
+}
 function addUnlockedUpgradeRow(key, icon, name) {
+  const descriptions = {
+    snack: 'Cada salgado acrescenta R$ 2,00 a cada clique.',
+    invoice: 'Cada nota fiscal acrescenta R$ 0,50 por segundo.',
+    back: 'Cada estralada acrescenta R$ 1,25 por segundo.',
+    tea: 'Cada chá acrescenta R$ 5,00 a cada clique.'
+  };
+  updateFeaturedUpgrade(icon, name, descriptions[key] || 'Melhoria desbloqueada.');
   const stage = document.querySelector('.center-stage');
   if (!stage || stage.querySelector('[data-upgrade-row="' + key + '"]')) return;
   const row = document.createElement('div');
