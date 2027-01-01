@@ -532,6 +532,88 @@ main{gap:16px}
   .upgrades-panel .upgrade-card{min-height:58px!important}
 }
 
+
+
+/* V35 — restaura texto completo na lista MELHORIAS e remove tooltip por hover */
+.upgrades-panel{
+  display:block!important;
+  grid-template-columns:none!important;
+  height:100%!important;
+  max-height:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+}
+.upgrades-panel .upgrade-row{
+  display:flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:8px 0 0!important;
+}
+.upgrades-panel .upgrade-card{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:42px 28px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  justify-content:initial!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:58px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:9px 11px!important;
+  gap:8px!important;
+  text-align:left!important;
+}
+.upgrades-panel .upgrade-symbol{
+  display:block!important;
+  font-size:25px!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.upgrades-panel .upgrade-count,
+.upgrades-panel .upgrade-name,
+.upgrades-panel .upgrade-price{
+  display:block!important;
+}
+.upgrades-panel .upgrade-count{
+  min-width:22px!important;
+  text-align:center!important;
+}
+.upgrades-panel .upgrade-name{
+  min-width:0!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  white-space:normal!important;
+  line-height:1.25!important;
+}
+.upgrades-panel .upgrade-price{
+  white-space:nowrap!important;
+}
+.upgrades-panel .upgrade-info-button{
+  display:none!important;
+}
+.upgrades-panel .upgrade-card::after{
+  content:none!important;
+  display:none!important;
+}
+@media(max-width:899px){
+  .upgrades-panel .upgrade-row{
+    display:flex!important;
+    width:100%!important;
+    margin:8px 0 0!important;
+  }
+  .upgrades-panel .upgrade-card{
+    min-height:54px!important;
+    height:auto!important;
+    grid-template-columns:34px 24px minmax(0,1fr) auto!important;
+    padding:8px!important;
+  }
+  .upgrades-panel .upgrade-symbol{font-size:23px!important}
+  .upgrades-panel .upgrade-name{font-size:12px!important}
+  .upgrades-panel .upgrade-count,.upgrades-panel .upgrade-price{font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
