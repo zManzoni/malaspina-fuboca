@@ -86,8 +86,8 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .upgrade-info-button[hidden]{display:none}
 .upgrade-info-button{flex:0 0 30px;width:30px;height:30px;border:1px solid #ffffff35;border-radius:50%;background:#2a1b20;color:#f5c7a1;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px #0004;-webkit-tap-highlight-color:transparent}
 .upgrade-info-button:active{transform:scale(.92)}
-.upgrade-info{position:fixed;z-index:100;left:50%;top:50%;width:min(86vw,360px);margin:0;padding:18px 42px 18px 18px;border:1px solid #b66b48aa;border-radius:16px;background:linear-gradient(145deg,#38221f,#1b1416);box-shadow:0 18px 55px #000b,0 0 0 100vmax #0008;color:#f8e9e6;font-size:14px;line-height:1.5;transform:translate(-50%,-50%);opacity:1;transition:opacity .45s ease,transform .45s ease;pointer-events:auto}
-.upgrade-info.fading{opacity:0;transform:translate(-50%,-47%)}
+.upgrade-info{position:fixed;z-index:10000;left:0;top:0;width:min(82vw,330px);margin:0;padding:13px 15px;border:1px solid #b66b48aa;border-radius:13px;background:linear-gradient(145deg,#fff,#f7f4f2);box-shadow:0 10px 30px #0005;color:#23465f;font-size:13px;line-height:1.45;opacity:1;transform:none;pointer-events:none}
+.upgrade-info.fading{opacity:0;transition:opacity .12s ease}
 .upgrade-info[hidden]{display:none}
 .upgrade-info strong{font-size:13px;color:#ffd1a5}
 .upgrade-info p{margin:5px 0 0;color:#d9c7c1}
@@ -437,7 +437,7 @@ main{gap:16px}
   .upgrades-panel .upgrade-row{display:inline-flex!important;vertical-align:top;width:calc(50% - 5px);margin:4px 2px!important}
   .upgrade-card{min-height:42px!important;height:42px!important;margin:0!important;padding:6px!important;display:flex!important;align-items:center;justify-content:center}
   .upgrade-symbol{font-size:25px!important;filter:none!important;opacity:1!important}
-  .upgrade-name,.upgrade-count,.upgrade-price,.upgrade-info-button{display:none!important}
+  .upgrade-name,.upgrade-count,.upgrade-price{display:none!important}
   .upgrade-card::after{
     content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 7px);
     transform:translate(-50%,5px);width:max-content;max-width:75vw;
@@ -611,9 +611,7 @@ main{gap:16px}
 .upgrades-panel .upgrade-price{
   white-space:nowrap!important;
 }
-.upgrades-panel .upgrade-info-button{
-  display:none!important;
-}
+.upgrades-panel .upgrade-info-button{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;}
 .upgrades-panel .upgrade-card::after{
   content:none!important;
   display:none!important;
@@ -635,6 +633,14 @@ main{gap:16px}
   .upgrades-panel .upgrade-count,.upgrades-panel .upgrade-price{font-size:11px!important}
 }
 
+
+/* V37 — interrogações visíveis ao lado das melhorias adquiridas e explicação por hover */
+.upgrades-panel .upgrade-info-button:not([hidden]){display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important;}
+.upgrades-panel .upgrade-info-button[hidden]{display:none!important;}
+.upgrade-info[hidden]{display:none!important;}
+.upgrade-info{box-shadow:0 8px 26px rgba(0,0,0,.22)!important;}
+.upgrade-info-close{display:none!important;}
+@media(max-width:899px){.upgrades-panel .upgrade-info-button:not([hidden]){display:flex!important;}}
 </style>
 </head>
 <body>
@@ -711,7 +717,6 @@ main{gap:16px}
             aria-label="O que este upgrade faz?" aria-expanded="false">?</button>
   </div>
   <div id="snack-info" class="upgrade-info" role="status" hidden>
-    <button id="snack-info-close" class="upgrade-info-close" type="button" aria-label="Fechar">×</button>
     <strong>🥐 Comer um salgado</strong>
     <p>Enrolar enquanto come o salgado te enche de poder. Aumenta a força do seu clique em <b>R$ 1,00</b> por toque a cada unidade. O upgrade 🥟 dobra esse efeito.</p>
   </div>
@@ -727,7 +732,6 @@ main{gap:16px}
             aria-label="O que este upgrade faz?" aria-expanded="false">?</button>
   </div>
   <div id="invoice-info" class="upgrade-info" role="status" hidden>
-    <button id="invoice-info-close" class="upgrade-info-close" type="button" aria-label="Fechar">×</button>
     <strong>🧾 Lançar nota fiscal</strong>
     <p>Ao lançar uma nota fiscal, você se lembra do quão rápido é. Seus ganhos ficam mais rápidos, aumentando seu DPS em <b>R$ 0,50 por segundo</b> por unidade.</p>
   </div>
@@ -743,7 +747,6 @@ main{gap:16px}
             aria-label="O que este upgrade faz?" aria-expanded="false">?</button>
   </div>
   <div id="back-info" class="upgrade-info" role="status" hidden>
-    <button id="back-info-close" class="upgrade-info-close" type="button" aria-label="Fechar">×</button>
     <strong>🧍‍♂️💢 Estralar as costas</strong>
     <p>A idade vai chegando, mas uma boa estralada faz você se lembrar da juventude e se sentir jovem mais uma vez. Seu DPS aumenta em <b>R$ 1,25 por segundo</b> por unidade.</p>
   </div>
@@ -759,7 +762,6 @@ main{gap:16px}
             aria-label="O que este upgrade faz?" aria-expanded="false">?</button>
   </div>
   <div id="tea-info" class="upgrade-info" role="status" hidden>
-    <button id="tea-info-close" class="upgrade-info-close" type="button" aria-label="Fechar">×</button>
     <strong>🍵 Tomar um chá</strong>
     <p>Você enche seu copinho de chá para dar aquela relaxada e uma enrolada. Cada chá aumenta o dinheiro por clique em <b>R$ 5,00</b>.</p>
   </div>
@@ -1513,86 +1515,41 @@ function buyTeaUpgrade() {
   });
 }
 
-function toggleBackInfo(force) {
-  const shouldOpen = typeof force === 'boolean' ? force : backInfo.hidden;
-  clearTimeout(backInfoTimer);
-  backInfo.classList.remove('fading');
-  backInfo.hidden = !shouldOpen;
-  backInfoButton.setAttribute('aria-expanded', String(shouldOpen));
-  if (shouldOpen) {
-    backInfoTimer = setTimeout(() => {
-      backInfo.classList.add('fading');
-      setTimeout(() => {
-        backInfo.hidden = true;
-        backInfo.classList.remove('fading');
-        backInfoButton.setAttribute('aria-expanded', 'false');
-      }, 460);
-    }, 5000);
-  }
+// Tooltips compactos: aparecem ao passar o mouse ou focar a interrogação.
+// Em telas touch, um toque na interrogação abre/fecha a explicação.
+function positionUpgradeInfo(button, panel) {
+  const rect = button.getBoundingClientRect();
+  const width = Math.min(window.innerWidth * 0.82, 330);
+  let left = rect.right + 10;
+  if (left + width > window.innerWidth - 10) left = Math.max(10, rect.left - width - 10);
+  const top = rect.top + rect.height / 2;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${Math.max(10, Math.min(window.innerHeight - 130, top - 42))}px`;
 }
-
-function toggleTeaInfo(force) {
-  const shouldOpen = typeof force === 'boolean' ? force : teaInfo.hidden;
-  clearTimeout(teaInfoTimer);
-  teaInfo.classList.remove('fading');
-  teaInfo.hidden = !shouldOpen;
-  teaInfoButton.setAttribute('aria-expanded', String(shouldOpen));
-  if (shouldOpen) {
-    teaInfoTimer = setTimeout(() => {
-      teaInfo.classList.add('fading');
-      setTimeout(() => {
-        teaInfo.hidden = true;
-        teaInfo.classList.remove('fading');
-        teaInfoButton.setAttribute('aria-expanded', 'false');
-      }, 460);
-    }, 5000);
-  }
+function bindUpgradeTooltip(button, panel) {
+  let hideTimer = null;
+  const show = () => {
+    clearTimeout(hideTimer);
+    positionUpgradeInfo(button, panel);
+    panel.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+  };
+  const hide = () => {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); }, 100);
+  };
+  button.addEventListener('mouseenter', show);
+  button.addEventListener('mouseleave', hide);
+  button.addEventListener('focus', show);
+  button.addEventListener('blur', hide);
+  button.addEventListener('click', (event) => { event.preventDefault(); if (panel.hidden) show(); else hide(); });
+  window.addEventListener('resize', () => { if (!panel.hidden) positionUpgradeInfo(button, panel); });
+  window.addEventListener('scroll', () => { if (!panel.hidden) positionUpgradeInfo(button, panel); }, true);
 }
-
-function toggleInvoiceInfo(force) {
-  const shouldOpen = typeof force === 'boolean' ? force : invoiceInfo.hidden;
-  clearTimeout(invoiceInfoTimer);
-  invoiceInfo.classList.remove('fading');
-  invoiceInfo.hidden = !shouldOpen;
-  invoiceInfoButton.setAttribute('aria-expanded', String(shouldOpen));
-  if (shouldOpen) {
-    invoiceInfoTimer = setTimeout(() => {
-      invoiceInfo.classList.add('fading');
-      setTimeout(() => {
-        invoiceInfo.hidden = true;
-        invoiceInfo.classList.remove('fading');
-        invoiceInfoButton.setAttribute('aria-expanded', 'false');
-      }, 460);
-    }, 5000);
-  }
-}
-
-function toggleSnackInfo(force) {
-  const shouldOpen = typeof force === 'boolean' ? force : snackInfo.hidden;
-  clearTimeout(snackInfoTimer);
-  snackInfo.classList.remove('fading');
-  snackInfo.hidden = !shouldOpen;
-  snackInfoButton.setAttribute('aria-expanded', String(shouldOpen));
-  if (shouldOpen) {
-    snackInfoTimer = setTimeout(() => {
-      snackInfo.classList.add('fading');
-      setTimeout(() => {
-        snackInfo.hidden = true;
-        snackInfo.classList.remove('fading');
-        snackInfoButton.setAttribute('aria-expanded', 'false');
-      }, 460);
-    }, 5000);
-  }
-}
-
-snackInfoButton.addEventListener('click', () => toggleSnackInfo());
-snackInfoClose.addEventListener('click', () => toggleSnackInfo(false));
-invoiceInfoButton.addEventListener('click', () => toggleInvoiceInfo());
-invoiceInfoClose.addEventListener('click', () => toggleInvoiceInfo(false));
-backInfoButton.addEventListener('click', () => toggleBackInfo());
-backInfoClose.addEventListener('click', () => toggleBackInfo(false));
-teaInfoButton.addEventListener('click', () => toggleTeaInfo());
-teaInfoClose.addEventListener('click', () => toggleTeaInfo(false));
+bindUpgradeTooltip(snackInfoButton, snackInfo);
+bindUpgradeTooltip(invoiceInfoButton, invoiceInfo);
+bindUpgradeTooltip(backInfoButton, backInfo);
+bindUpgradeTooltip(teaInfoButton, teaInfo);
 
 // Pointerdown registers every finger independently (including simultaneous touches).
 // Preventing the default action avoids duplicate compatibility clicks and browser gestures.
